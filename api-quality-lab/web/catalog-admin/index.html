@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Story Catalog Administration</title>
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <p class="eyebrow">Mobile SDK Quality Lab</p>
+        <h1>Story Catalog Administration</h1>
+        <p class="lede">
+          Synthetic training dashboard for the local catalog API. Uses classroom
+          tokens only.
+        </p>
+      </header>
+
+      <section class="panel" aria-labelledby="session-heading">
+        <h2 id="session-heading">Session</h2>
+        <div class="row">
+          <label for="role-select">Training role</label>
+          <select id="role-select" data-testid="role-select">
+            <option value="editor">Editor</option>
+            <option value="reader">Reader</option>
+            <option value="none">No credentials</option>
+          </select>
+          <button type="button" id="reload-button" data-testid="reload-button">
+            Reload catalog
+          </button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="state-heading">
+        <h2 id="state-heading">Catalog state</h2>
+        <p id="catalog-state" data-testid="catalog-state" aria-live="polite">
+          Catalog state: Idle
+        </p>
+        <p id="status-message" data-testid="status-message" class="message" hidden></p>
+        <button type="button" id="recover-button" data-testid="recover-button" hidden>
+          Recover and reload
+        </button>
+      </section>
+
+      <section class="panel" aria-labelledby="list-heading">
+        <h2 id="list-heading">Stories</h2>
+        <ul id="story-list" data-testid="story-list" aria-label="Story catalog"></ul>
+        <p id="empty-message" data-testid="empty-message" hidden>No stories in the catalog.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="form-heading">
+        <h2 id="form-heading">Create or update</h2>
+        <form id="story-form" data-testid="story-form" novalidate>
+          <div class="row">
+            <label for="story-id">Story ID</label>
+            <input id="story-id" name="story-id" data-testid="story-id" autocomplete="off" />
+          </div>
+          <div class="row">
+            <label for="expires-at">Expiration (millis or empty for null)</label>
+            <input
+              id="expires-at"
+              name="expires-at"
+              data-testid="expires-at"
+              inputmode="numeric"
+              autocomplete="off"
+            />
+          </div>
+          <div class="actions">
+            <button type="submit" id="create-button" data-testid="create-button">Create story</button>
+            <button type="button" id="update-button" data-testid="update-button">Update expiration</button>
+            <button type="button" id="delete-button" data-testid="delete-button">Delete story</button>
+          </div>
+        </form>
+        <p id="validation-message" data-testid="validation-message" class="message" hidden></p>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

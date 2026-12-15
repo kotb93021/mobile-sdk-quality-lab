@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_section_title">Story Catalog</string>
+    <string name="evaluation_timestamp">Evaluation timestamp: 1000</string>
+    <string name="load_stories">Load Stories</string>
+    <string name="cancel_load">Cancel load</string>
+    <string name="catalog_operation_none">Operation: none</string>
+    <string name="catalog_operation_value">Operation: %1$d</string>
+    <string name="catalog_state_idle">Catalog state: Idle</string>
+    <string name="catalog_state_loading">Catalog state: Loading</string>
+    <string name="catalog_state_content">Catalog state: Content</string>
+    <string name="catalog_state_empty">Catalog state: Empty</string>
+    <string name="catalog_state_error">Catalog state: Error</string>
+    <string name="catalog_count_hidden">Available stories: —</string>
+    <string name="catalog_count_value">Available stories: %1$d</string>
+</resources>

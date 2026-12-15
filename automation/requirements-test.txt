@@ -1,0 +1,18 @@
+# Pinned project-local test dependencies for the Python automation framework.
+# Install only into the repository virtual environment (.venv).
+# Official package: https://pypi.org/project/pytest/
+# Docs: https://docs.pytest.org/en/stable/
+pytest==9.2.0
+# Transitive pins recorded from the Day 022 local install for reproducibility.
+pluggy==1.7.0
+iniconfig==2.3.1
+packaging==26.4
+Pygments==2.21.0
+colorama==0.4.6
+# Day 024 browser automation (Chromium only verified).
+# Docs: https://playwright.dev/python/docs/intro
+playwright==1.66.0
+pytest-playwright==0.10.0
+greenlet==3.5.6
+python-slugify==9.2.1
+text-unidecode==1.3

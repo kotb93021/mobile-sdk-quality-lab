@@ -1,0 +1,10 @@
+# Repository line-ending rules. Adding this file does not rewrite existing blobs.
+gradlew text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.jar binary
+*.png binary
+*.webp binary
+*.aar binary

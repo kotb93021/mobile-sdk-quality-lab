@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quality-automation"
+version = "0.1.0"
+description = "Pytest automation framework for the Mobile SDK Quality Lab training workflow"
+requires-python = ">=3.10"
+readme = "README.md"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["quality_automation*"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+  "-ra",
+  "--strict-markers",
+  "--tb=short",
+  "--browser",
+  "chromium",
+  "--screenshot",
+  "only-on-failure",
+  "--tracing",
+  "retain-on-failure",
+  "--output",
+  "../reports/playwright/artifacts",
+]
+# Existing unittest suites under api-quality-lab/ and engineering-labs/ stay
+# outside discovery. Run them with their original standalone commands.
+norecursedirs = [".git", ".venv", "__pycache__", "build", "dist", "out", "reports"]
+markers = [
+  "unit: fast checks without owned network services",
+  "integration: checks that own a temporary local service or database",
+  "e2e: end-to-end journeys across multiple owned components",
+  "smoke: small high-signal subset for a quick local health check",
+]
+junit_suite_name = "python-pytest"
+junit_logging = "no"
+# Pytest still wraps output in testsuites; quality_automation.evidence unwraps
+# the single python-pytest suite for the existing reporter contract.
+junit_family = "xunit2"
+filterwarnings = [
+  "error",
+  # Playwright and greenlet may emit resource/runtime warnings on Windows teardown.
+  "ignore::ResourceWarning",
+  "ignore::DeprecationWarning:playwright.*",
+  # pytest-playwright 0.10 session-scoped base_url fixture warning under Pytest 9.
+  "ignore::pytest.PytestRemovedIn10Warning",
+]

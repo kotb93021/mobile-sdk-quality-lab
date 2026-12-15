@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mobile SDK Quality Lab</string>
+    <string name="runtime_api_level_placeholder">Runtime API Level</string>
+    <string name="runtime_api_level">Runtime API Level: %1$d</string>
+    <string name="build_variant_placeholder">Build Variant</string>
+    <string name="build_variant">Build Variant: %1$s</string>
+    <string name="application_information_placeholder">Application information</string>
+    <string name="application_information">Application: %1$s %2$s (%3$d)</string>
+    <string name="run_smoke_check">Run SDK Smoke Check</string>
+    <string name="smoke_not_run">Smoke check: NOT RUN</string>
+    <string name="smoke_aggregate">Aggregate: %1$s</string>
+</resources>

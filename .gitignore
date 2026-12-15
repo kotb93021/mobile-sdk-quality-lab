@@ -1,0 +1,127 @@
+# Generated output, machine-local configuration, and secrets.
+# Source, documentation, and the future Gradle Wrapper are intentionally tracked.
+
+# Gradle and build output
+.gradle/
+**/build/
+.gradletasknamecache
+
+# Machine-specific Android SDK location
+local.properties
+
+# Signing material and credentials
+*.jks
+*.keystore
+keystore.properties
+key.properties
+*.pem
+*.p12
+*.pfx
+*.cer
+signing/
+.env
+.env.*
+secrets/
+credentials.json
+**/google-services.json
+**/GoogleService-Info.plist
+
+# Android Studio and IntelliJ
+*.iml
+.idea/
+.navigation/
+captures/
+
+# Native and Android build products
+.externalNativeBuild/
+.cxx/
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+
+# Kotlin compiler output
+.kotlin/
+
+# Test, coverage, and profiler output
+*.hprof
+*.log
+coverage/
+*.exec
+.jacoco/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# API quality lab local runner, reports, and caches
+api-quality-lab/.tools/
+api-quality-lab/reports/
+
+# Local Postman desktop workspace created by the app. The tracked collection
+# lives under api-quality-lab/postman/.
+.postman/
+/postman/
+api-quality-lab/**/__pycache__/
+app/**/__pycache__/
+api-quality-lab/**/*.pyc
+api-quality-lab/node_modules/
+api-quality-lab/data/
+api-quality-lab/**/*.sqlite
+api-quality-lab/**/*.sqlite-wal
+api-quality-lab/**/*.sqlite-shm
+
+# Generated quality reports. Committed examples live under fixtures/.
+/reports/
+engineering-labs/quality-evidence-reporter/out/
+engineering-labs/quality-evidence-reporter/**/__pycache__/
+engineering-labs/ai-claim-evaluator/**/__pycache__/
+engineering-labs/ai-claim-evaluator/**/*.pyc
+
+# Python automation framework local environment and caches
+.venv/
+venv/
+automation/**/__pycache__/
+automation/.pytest_cache/
+automation/**/*.pyc
+automation/tests/_ephemeral_*.py
+
+# Playwright project-local browser cache and generated browser evidence
+.playwright-browsers/
+reports/playwright/
+test-results/
+playwright-report/
+automation/test-results/
+
+# Local CI pipeline outputs
+reports/ci/
+
+# Flutter training host local build products
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+**/ios/Pods/
+**/ios/.symlinks/
+integration-labs/flutter-sdk-host/build/
+integration-labs/flutter-sdk-host/.dart_tool/
+integration-labs/flutter-sdk-host/.flutter-plugins
+integration-labs/flutter-sdk-host/.flutter-plugins-dependencies
+integration-labs/flutter-sdk-host/.idea/
+integration-labs/flutter-sdk-host/**/*.iml
+integration-labs/flutter-sdk-host/android/local.properties
+integration-labs/flutter-sdk-host/android/.gradle/
+integration-labs/flutter-sdk-host/android/app/build/
+# Local Maven AAR/POM for the Flutter host is tracked under integration-labs/local-maven/.
+
+# Keep the Gradle Wrapper when it is added
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+# CI module bytecode
+ci/__pycache__/
+

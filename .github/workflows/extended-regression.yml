@@ -1,0 +1,32 @@
+# Extended / Tier-3 regression workflow (documented, optional dispatch).
+# Android instrumentation, UI Automator, Flutter device, and extended media
+# scenarios remain local or NOT_VERIFIED until a hosted device matrix exists.
+# Do not treat a green fast quality.yml run as Android release readiness.
+
+name: extended-regression
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  document-deferred-device-matrix:
+    name: Document deferred device verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Record NOT_VERIFIED device scope
+        run: |
+          cat <<'EOF'
+          Tier-3 Android instrumentation, UI Automator, Flutter integration,
+          and extended media device scenarios are not executed on this hosted
+          workflow. Record device_run as NOT_VERIFIED for release gates.
+          Historical MOB-005 double-Back investigation remains in Day 021 docs.
+          EOF

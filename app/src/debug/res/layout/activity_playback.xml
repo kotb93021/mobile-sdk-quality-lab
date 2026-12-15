@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/playback_scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:id="@+id/playback_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/playback_title"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/playback_state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="12dp"
+            android:text="@string/playback_state_idle" />
+
+        <TextView
+            android:id="@+id/playback_playing"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text="@string/playback_playing_false" />
+
+        <TextView
+            android:id="@+id/playback_engine"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text="@string/playback_engine_false" />
+
+        <TextView
+            android:id="@+id/playback_position"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text="@string/playback_position_value" />
+
+        <TextView
+            android:id="@+id/playback_duration"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text="@string/playback_duration_unknown" />
+
+        <TextView
+            android:id="@+id/playback_first_frame"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text="@string/playback_first_frame_no" />
+
+        <TextView
+            android:id="@+id/playback_error"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text="@string/playback_error_none" />
+
+        <TextView
+            android:id="@+id/playback_generation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text="@string/playback_generation_none" />
+
+        <TextView
+            android:id="@+id/playback_instance"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text="@string/playback_instance_none" />
+
+        <TextView
+            android:id="@+id/playback_session"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text="@string/playback_session_none" />
+
+        <TextView
+            android:id="@+id/playback_ttff"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text="@string/playback_ttff_unknown" />
+
+        <TextView
+            android:id="@+id/playback_rebuffer_count"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text="@string/playback_rebuffer_count_none" />
+
+        <TextView
+            android:id="@+id/playback_rebuffer_ms"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text="@string/playback_rebuffer_ms_none" />
+
+        <TextView
+            android:id="@+id/playback_milestone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text="@string/playback_milestone_no" />
+
+        <TextView
+            android:id="@+id/playback_events"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text="@string/playback_events_none" />
+
+        <androidx.media3.ui.PlayerView
+            android:id="@+id/story_surface"
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:layout_marginTop="12dp" />
+
+        <Button
+            android:id="@+id/play_story"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/play_story"
+            android:textAllCaps="false" />
+
+        <Button
+            android:id="@+id/pause_story"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/pause_story"
+            android:textAllCaps="false" />
+
+        <Button
+            android:id="@+id/seek_story"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/seek_story"
+            android:textAllCaps="false" />
+
+        <Button
+            android:id="@+id/play_broken"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/play_broken"
+            android:textAllCaps="false" />
+
+        <Button
+            android:id="@+id/play_valid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/play_valid"
+            android:textAllCaps="false" />
+
+        <Button
+            android:id="@+id/play_network"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/play_network"
+            android:textAllCaps="false" />
+
+        <Button
+            android:id="@+id/play_delayed"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/play_delayed"
+            android:textAllCaps="false" />
+
+        <Button
+            android:id="@+id/play_flaky"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/play_flaky"
+            android:textAllCaps="false" />
+
+        <Button
+            android:id="@+id/play_missing"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/play_missing"
+            android:textAllCaps="false" />
+
+        <Button
+            android:id="@+id/play_invalid_net"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/play_invalid_net"
+            android:textAllCaps="false" />
+
+        <Button
+            android:id="@+id/play_gated"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/play_gated"
+            android:textAllCaps="false" />
+    </LinearLayout>
+</ScrollView>

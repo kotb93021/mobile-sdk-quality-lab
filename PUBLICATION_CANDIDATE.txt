@@ -1,0 +1,6 @@
+﻿source_revision=bc16f47f441b134b7c0e75b25b9b487e4a25542a
+strategy=option-b-clean-snapshot
+candidate_path=c:\Users\omar\Desktop\mobile-sdk-quality-lab-public-candidate
+includes_publication_prep_docs=true
+excludes_internal_security_audit=true
+note=Derived from independent training project. Not a fabricated commit history. Not published.

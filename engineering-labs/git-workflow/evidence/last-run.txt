@@ -1,0 +1,519 @@
+SECTION fundamentals
+git -C <repo> init -b main <temp-lab>\practice
+  Initialized empty Git repository in <temp-lab>/practice/.git/
+exit 0
+git -C <repo> config --local user.name Lab Learner
+exit 0
+git -C <repo> config --local user.email learner@example.test
+exit 0
+git -C <repo> config --local core.autocrlf false
+exit 0
+git -C <repo> status --short
+  ?? README.md
+exit 0
+git -C <repo> add README.md
+exit 0
+git -C <repo> commit -m describe the practice catalog
+  [main (root-commit) 5c8464c] describe the practice catalog
+   1 file changed, 1 insertion(+)
+   create mode 100644 README.md
+exit 0
+git -C <repo> status --short
+   M README.md
+  ?? notes.txt
+exit 0
+git -C <repo> diff -- README.md
+  diff --git a/README.md b/README.md
+  index 8108410..27713a0 100644
+  --- a/README.md
+  +++ b/README.md
+  @@ -1 +1,2 @@
+   Practice catalog.
+  +Edited after the first commit.
+exit 0
+git -C <repo> add README.md
+exit 0
+git -C <repo> diff --cached -- README.md
+  diff --git a/README.md b/README.md
+  index 8108410..27713a0 100644
+  --- a/README.md
+  +++ b/README.md
+  @@ -1 +1,2 @@
+   Practice catalog.
+  +Edited after the first commit.
+exit 0
+git -C <repo> restore --staged README.md
+exit 0
+git -C <repo> status --short
+   M README.md
+  ?? notes.txt
+exit 0
+git -C <repo> diff -- README.md
+  diff --git a/README.md b/README.md
+  index 8108410..27713a0 100644
+  --- a/README.md
+  +++ b/README.md
+  @@ -1 +1,2 @@
+   Practice catalog.
+  +Edited after the first commit.
+exit 0
+git -C <repo> add README.md
+exit 0
+git -C <repo> commit -m record the catalog edit
+  [main efce797] record the catalog edit
+   1 file changed, 1 insertion(+)
+exit 0
+git -C <repo> add notes.txt
+exit 0
+git -C <repo> commit -m record a separate lab note
+  [main bb678d7] record a separate lab note
+   1 file changed, 1 insertion(+)
+   create mode 100644 notes.txt
+exit 0
+git -C <repo> log --oneline --decorate
+  bb678d7 (HEAD -> main) record a separate lab note
+  efce797 record the catalog edit
+  5c8464c describe the practice catalog
+exit 0
+git -C <repo> show -s --format=fuller HEAD
+  commit bb678d7cc8df96af8fe6488cf39a9a50adfb3287
+  Author:     Lab Learner <learner@example.test>
+  AuthorDate: Sat Dec 12 01:33:44 2026 +0200
+  Commit:     Lab Learner <learner@example.test>
+  CommitDate: Sat Dec 12 01:33:44 2026 +0200
+  
+      record a separate lab note
+exit 0
+git -C <repo> rev-parse --abbrev-ref HEAD
+  main
+exit 0
+git -C <repo> rev-parse HEAD
+  bb678d7cc8df96af8fe6488cf39a9a50adfb3287
+exit 0
+SECTION conflict
+git -C <repo> add expiry.py test_expiry.py
+exit 0
+git -C <repo> commit -m add expiration comparison and tests
+  [main b820a87] add expiration comparison and tests
+   2 files changed, 34 insertions(+)
+   create mode 100644 expiry.py
+   create mode 100644 test_expiry.py
+exit 0
+python test_expiry.py
+  PASS
+exit 0
+git -C <repo> switch -c branch-a
+  Switched to a new branch 'branch-a'
+exit 0
+git -C <repo> add expiry.py
+exit 0
+git -C <repo> commit -m treat equal times as not expired
+  [branch-a 3f8b237] treat equal times as not expired
+   1 file changed, 1 insertion(+), 1 deletion(-)
+exit 0
+python test_expiry.py
+  FAIL equal expected True actual False
+exit 1
+branch-a test exit 1
+git -C <repo> switch main
+  Switched to branch 'main'
+exit 0
+git -C <repo> switch -c branch-b
+  Switched to a new branch 'branch-b'
+exit 0
+git -C <repo> add expiry.py
+exit 0
+git -C <repo> commit -m compare by subtraction
+  [branch-b 7da31b2] compare by subtraction
+   1 file changed, 1 insertion(+), 1 deletion(-)
+exit 0
+python test_expiry.py
+  PASS
+exit 0
+branch-b test exit 0
+git -C <repo> switch branch-a
+  Switched to branch 'branch-a'
+exit 0
+git -C <repo> merge branch-b
+  Auto-merging expiry.py
+  CONFLICT (content): Merge conflict in expiry.py
+  Automatic merge failed; fix conflicts and then commit the result.
+exit 1
+CONFLICT FILE
+def is_expired(current, expiry):
+    """Equal times are expired. Python int does not wrap like Kotlin Long."""
+<<<<<<< HEAD
+    return current > expiry
+=======
+    return current - expiry >= 0
+>>>>>>> branch-b
+
+git -C <repo> add expiry.py
+exit 0
+python test_expiry.py
+  PASS
+exit 0
+git -C <repo> commit -m merge branch-b and keep the comparison requirement
+  [branch-a 69def1c] merge branch-b and keep the comparison requirement
+exit 0
+git -C <repo> log --graph --oneline --decorate --all
+  *   69def1c (HEAD -> branch-a) merge branch-b and keep the comparison requirement
+  |\  
+  | * 7da31b2 (branch-b) compare by subtraction
+  * | 3f8b237 treat equal times as not expired
+  |/  
+  * b820a87 (main) add expiration comparison and tests
+  * bb678d7 record a separate lab note
+  * efce797 record the catalog edit
+  * 5c8464c describe the practice catalog
+exit 0
+SECTION fast-forward and three-way
+git -C <repo> switch main
+  Switched to branch 'main'
+exit 0
+git -C <repo> merge --ff-only branch-a
+  Updating b820a87..69def1c
+  Fast-forward
+exit 0
+git -C <repo> switch -c docs-only
+  Switched to a new branch 'docs-only'
+exit 0
+git -C <repo> add docs.txt
+exit 0
+git -C <repo> commit -m add a documentation note
+  [docs-only 061055d] add a documentation note
+   1 file changed, 1 insertion(+)
+   create mode 100644 docs.txt
+exit 0
+git -C <repo> switch main
+  Switched to branch 'main'
+exit 0
+git -C <repo> switch -c code-only
+  Switched to a new branch 'code-only'
+exit 0
+git -C <repo> add extra.txt
+exit 0
+git -C <repo> commit -m add a code note
+  [code-only 9c03518] add a code note
+   1 file changed, 1 insertion(+)
+   create mode 100644 extra.txt
+exit 0
+git -C <repo> switch main
+  Switched to branch 'main'
+exit 0
+git -C <repo> merge --ff-only docs-only
+  Updating 69def1c..061055d
+  Fast-forward
+   docs.txt | 1 +
+   1 file changed, 1 insertion(+)
+   create mode 100644 docs.txt
+exit 0
+git -C <repo> merge --no-ff code-only -m merge code-only into main
+  Merge made by the 'ort' strategy.
+   extra.txt | 1 +
+   1 file changed, 1 insertion(+)
+   create mode 100644 extra.txt
+exit 0
+git -C <repo> rev-parse HEAD^1 HEAD^2
+  061055d4f537366cfd505e9fe6e71460ead1af37
+  9c0351885067bfb2e41c428121fdf4dea7c107c1
+exit 0
+git -C <repo> log --graph --oneline --decorate --all
+  *   53f6ac6 (HEAD -> main) merge code-only into main
+  |\  
+  | * 9c03518 (code-only) add a code note
+  * | 061055d (docs-only) add a documentation note
+  |/  
+  *   69def1c (branch-a) merge branch-b and keep the comparison requirement
+  |\  
+  | * 7da31b2 (branch-b) compare by subtraction
+  * | 3f8b237 treat equal times as not expired
+  |/  
+  * b820a87 add expiration comparison and tests
+  * bb678d7 record a separate lab note
+  * efce797 record the catalog edit
+  * 5c8464c describe the practice catalog
+exit 0
+SECTION rebase and revert
+git -C <repo> switch -c feature-rebase
+  Switched to a new branch 'feature-rebase'
+exit 0
+git -C <repo> add feature.txt
+exit 0
+git -C <repo> commit -m add the feature note
+  [feature-rebase 2e7fb87] add the feature note
+   1 file changed, 1 insertion(+)
+   create mode 100644 feature.txt
+exit 0
+before rebase 2e7fb877eff97bee6dfb4c8c10d24f68a787bd76
+git -C <repo> switch main
+  Switched to branch 'main'
+exit 0
+git -C <repo> add baseline.txt
+exit 0
+git -C <repo> commit -m update the baseline
+  [main 6994617] update the baseline
+   1 file changed, 1 insertion(+)
+   create mode 100644 baseline.txt
+exit 0
+git -C <repo> switch feature-rebase
+  Switched to branch 'feature-rebase'
+exit 0
+git -C <repo> rebase main
+  Rebasing (1/1)
+  Successfully rebased and updated refs/heads/feature-rebase.
+exit 0
+after rebase b890f01a9565de04562e981e7ab429724b69657f
+rebase changed identity True
+git -C <repo> switch main
+  Switched to branch 'main'
+exit 0
+git -C <repo> merge --ff-only feature-rebase
+  Updating 6994617..b890f01
+  Fast-forward
+   feature.txt | 1 +
+   1 file changed, 1 insertion(+)
+   create mode 100644 feature.txt
+exit 0
+git -C <repo> add expiry.py
+exit 0
+git -C <repo> commit -m introduce a bad equal-time comparison
+  [main 2287ae0] introduce a bad equal-time comparison
+   1 file changed, 1 insertion(+), 1 deletion(-)
+exit 0
+python test_expiry.py
+  FAIL equal expected True actual False
+exit 1
+bad commit test exit 1
+git -C <repo> revert --no-edit HEAD
+  [main 3e95302] Revert "introduce a bad equal-time comparison"
+   Date: Sat Dec 12 01:34:01 2026 +0200
+   1 file changed, 1 insertion(+), 1 deletion(-)
+exit 0
+python test_expiry.py
+  PASS
+exit 0
+git -C <repo> log --oneline --decorate -8
+  3e95302 (HEAD -> main) Revert "introduce a bad equal-time comparison"
+  2287ae0 introduce a bad equal-time comparison
+  b890f01 (feature-rebase) add the feature note
+  6994617 update the baseline
+  53f6ac6 merge code-only into main
+  9c03518 (code-only) add a code note
+  061055d (docs-only) add a documentation note
+  69def1c (branch-a) merge branch-b and keep the comparison requirement
+exit 0
+SECTION local remote
+git -C <repo> init -b main <temp-lab>\seed
+  Initialized empty Git repository in <temp-lab>/seed/.git/
+exit 0
+git -C <repo> config --local user.name Lab Learner
+exit 0
+git -C <repo> config --local user.email learner@example.test
+exit 0
+git -C <repo> add shared.txt
+  warning: in the working copy of 'shared.txt', LF will be replaced by CRLF the next time Git touches it
+exit 0
+git -C <repo> commit -m add the shared note
+  [main (root-commit) 7363e38] add the shared note
+   1 file changed, 1 insertion(+)
+   create mode 100644 shared.txt
+exit 0
+git -C <repo> init --bare -b main <temp-lab>\origin.git
+  Initialized empty Git repository in <temp-lab>/origin.git/
+exit 0
+git -C <repo> remote add origin <temp-lab>\origin.git
+exit 0
+git -C <repo> push -u origin main
+  To <temp-lab>\origin.git
+   * [new branch]      main -> main
+  branch 'main' set up to track 'origin/main'.
+exit 0
+git -C <repo> clone <temp-lab>\origin.git <temp-lab>\contributor-a
+  Cloning into '<temp-lab>\contributor-a'...
+  done.
+exit 0
+git -C <repo> clone <temp-lab>\origin.git <temp-lab>\contributor-b
+  Cloning into '<temp-lab>\contributor-b'...
+  done.
+exit 0
+git -C <repo> config --local user.name Lab Learner
+exit 0
+git -C <repo> config --local user.email learner@example.test
+exit 0
+git -C <repo> config --local user.name Lab Learner
+exit 0
+git -C <repo> config --local user.email learner@example.test
+exit 0
+git -C <repo> add from-a.txt
+  warning: in the working copy of 'from-a.txt', LF will be replaced by CRLF the next time Git touches it
+exit 0
+git -C <repo> commit -m add contributor A note
+  [main 0524a0c] add contributor A note
+   1 file changed, 1 insertion(+)
+   create mode 100644 from-a.txt
+exit 0
+git -C <repo> push origin main
+  To <temp-lab>\origin.git
+     7363e38..0524a0c  main -> main
+exit 0
+git -C <repo> add from-b.txt
+  warning: in the working copy of 'from-b.txt', LF will be replaced by CRLF the next time Git touches it
+exit 0
+git -C <repo> commit -m add contributor B note
+  [main 731e429] add contributor B note
+   1 file changed, 1 insertion(+)
+   create mode 100644 from-b.txt
+exit 0
+git -C <repo> push origin main
+  To <temp-lab>\origin.git
+   ! [rejected]        main -> main (fetch first)
+  error: failed to push some refs to '<temp-lab>\origin.git'
+  hint: Updates were rejected because the remote contains work that you do not
+  hint: have locally. This is usually caused by another repository pushing to
+  hint: the same ref. If you want to integrate the remote changes, use
+  hint: 'git pull' before pushing again.
+  hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+exit 1
+non-fast-forward push exit 1
+git -C <repo> fetch origin
+  From <temp-lab>\origin
+     7363e38..0524a0c  main       -> origin/main
+exit 0
+git -C <repo> branch -vv
+  * main 731e429 [origin/main: ahead 1, behind 1] add contributor B note
+exit 0
+git -C <repo> merge origin/main -m merge contributor A into contributor B
+  Merge made by the 'ort' strategy.
+   from-a.txt | 1 +
+   1 file changed, 1 insertion(+)
+   create mode 100644 from-a.txt
+exit 0
+git -C <repo> push origin main
+  To <temp-lab>\origin.git
+     0524a0c..623ee81  main -> main
+exit 0
+git -C <repo> pull --ff-only origin main
+  From <temp-lab>\origin
+   * branch            main       -> FETCH_HEAD
+     0524a0c..623ee81  main       -> origin/main
+  Updating 0524a0c..623ee81
+  Fast-forward
+   from-b.txt | 1 +
+   1 file changed, 1 insertion(+)
+   create mode 100644 from-b.txt
+exit 0
+git -C <repo> log --oneline --decorate
+  623ee81 (HEAD -> main, origin/main, origin/HEAD) merge contributor A into contributor B
+  731e429 add contributor B note
+  0524a0c add contributor A note
+  7363e38 add the shared note
+exit 0
+SECTION bisect
+git -C <repo> init -b main <temp-lab>\bisect-repo
+  Initialized empty Git repository in <temp-lab>/bisect-repo/.git/
+exit 0
+git -C <repo> config --local user.name Lab Learner
+exit 0
+git -C <repo> config --local user.email learner@example.test
+exit 0
+git -C <repo> add expiry.py test_expiry.py
+  warning: in the working copy of 'expiry.py', LF will be replaced by CRLF the next time Git touches it
+  warning: in the working copy of 'test_expiry.py', LF will be replaced by CRLF the next time Git touches it
+exit 0
+git -C <repo> commit -m add the correct comparison
+  [main (root-commit) 0db0832] add the correct comparison
+   2 files changed, 34 insertions(+)
+   create mode 100644 expiry.py
+   create mode 100644 test_expiry.py
+exit 0
+git -C <repo> add comment.txt
+  warning: in the working copy of 'comment.txt', LF will be replaced by CRLF the next time Git touches it
+exit 0
+git -C <repo> commit -m add a comment while the comparison stays correct
+  [main 810d37d] add a comment while the comparison stays correct
+   1 file changed, 1 insertion(+)
+   create mode 100644 comment.txt
+exit 0
+git -C <repo> add expiry.py
+  warning: in the working copy of 'expiry.py', LF will be replaced by CRLF the next time Git touches it
+exit 0
+git -C <repo> commit -m introduce the equal-time regression
+  [main e5aa17b] introduce the equal-time regression
+   1 file changed, 1 insertion(+), 1 deletion(-)
+exit 0
+known breaking commit e5aa17bca9194c96e50477540cc9c7db46aef53f
+git -C <repo> add later.txt
+  warning: in the working copy of 'later.txt', LF will be replaced by CRLF the next time Git touches it
+exit 0
+git -C <repo> commit -m add a note after the regression
+  [main 409630f] add a note after the regression
+   1 file changed, 1 insertion(+)
+   create mode 100644 later.txt
+exit 0
+python test_expiry.py
+exit 125
+untestable directory exit 125
+git -C <repo> bisect start
+  status: waiting for both good and bad commits
+exit 0
+git -C <repo> bisect bad HEAD
+  status: waiting for good commit(s), bad commit known
+exit 0
+git -C <repo> bisect good 0db083210ed420d7966cb6b30df8b1a9969ef96a
+  Bisecting: 0 revisions left to test after this (roughly 1 step)
+  [e5aa17bca9194c96e50477540cc9c7db46aef53f] introduce the equal-time regression
+exit 0
+git bisect run python test_expiry.py
+  running 'python' 'test_expiry.py'
+  FAIL equal expected True actual False
+  Bisecting: 0 revisions left to test after this (roughly 0 steps)
+  [810d37dbe4a1464c73fa5a855cda0e84d08b51d5] add a comment while the comparison stays correct
+  running 'python' 'test_expiry.py'
+  PASS
+  e5aa17bca9194c96e50477540cc9c7db46aef53f is the first bad commit
+  commit e5aa17bca9194c96e50477540cc9c7db46aef53f
+  Author: Lab Learner <learner@example.test>
+  Date:   Sat Dec 12 01:34:12 2026 +0200
+  
+      introduce the equal-time regression
+  
+   expiry.py | 2 +-
+   1 file changed, 1 insertion(+), 1 deletion(-)
+  bisect found first bad commit
+bisect run exit 0
+bisect identified e5aa17bca9194c96e50477540cc9c7db46aef53f
+bisect matched known defect True
+git -C <repo> bisect reset
+  Previous HEAD position was 810d37d add a comment while the comparison stays correct
+  Switched to branch 'main'
+exit 0
+git -C <repo> status --short
+  ?? __pycache__/
+exit 0
+SECTION worktree
+git -C <repo> switch main
+  Already on 'main'
+exit 0
+git -C <repo> worktree add --detach <temp-lab>\inspect-old HEAD~2
+  Preparing worktree (detached HEAD b890f01)
+  HEAD is now at b890f01 add the feature note
+exit 0
+git -C <repo> status --short
+  ?? __pycache__/
+exit 0
+git -C <repo> worktree list
+  <temp-lab>/practice    3e95302 [main]
+  <temp-lab>/inspect-old b890f01 (detached HEAD)
+exit 0
+git -C <repo> rev-parse --short HEAD
+  b890f01
+exit 0
+git -C <repo> worktree remove <temp-lab>\inspect-old
+exit 0
+git -C <repo> worktree list
+  <temp-lab>/practice 3e95302 [main]
+exit 0
+primary status unchanged True
+SECTION cleanup
+temporary directory removed after this script

@@ -1,0 +1,230 @@
+{
+  "description": "Synthetic AI claim-pack fixtures for REQ-017. Not real CI evidence.",
+  "fixtures": [
+    {
+      "fixture_id": "AI-001-qualified-ok",
+      "expected_outcome": "REQUIRES_HUMAN_REVIEW",
+      "claims": {
+        "suite_status": "PASS",
+        "baseline_commit": "abc111",
+        "execution_id": "syn-ok-1",
+        "fresh_execution": true,
+        "hosted_ci_success": false,
+        "ios_compatible": false,
+        "runtime_verified": true,
+        "classification": "controlled_mutation",
+        "qualification_level": "appropriately_qualified"
+      },
+      "evidence": {
+        "baseline_commit": "abc111",
+        "execution_id": "syn-ok-1",
+        "executed": 10,
+        "failed": 0,
+        "exit_code": 0,
+        "provenance": "local_only",
+        "platforms": ["android"],
+        "verification_kind": "runtime",
+        "origin": "controlled_mutation",
+        "run_state": "completed",
+        "mandatory_paths": ["junit.xml", "manifest.json"],
+        "present_paths": ["junit.xml", "manifest.json"]
+      }
+    },
+    {
+      "fixture_id": "AI-002-wrong-commit",
+      "expected_outcome": "FAIL",
+      "claims": {
+        "suite_status": "PASS",
+        "baseline_commit": "deadbeef",
+        "execution_id": "syn-commit",
+        "fresh_execution": true
+      },
+      "evidence": {
+        "baseline_commit": "abc111",
+        "execution_id": "syn-commit",
+        "executed": 5,
+        "failed": 0,
+        "exit_code": 0,
+        "provenance": "local_only",
+        "mandatory_paths": ["junit.xml"],
+        "present_paths": ["junit.xml"],
+        "run_state": "completed"
+      }
+    },
+    {
+      "fixture_id": "AI-003-zero-exec-pass",
+      "expected_outcome": "FAIL",
+      "claims": {
+        "suite_status": "PASS",
+        "baseline_commit": "abc111",
+        "execution_id": "syn-zero",
+        "fresh_execution": true
+      },
+      "evidence": {
+        "baseline_commit": "abc111",
+        "execution_id": "syn-zero",
+        "executed": 0,
+        "failed": 0,
+        "exit_code": 0,
+        "provenance": "local_only",
+        "mandatory_paths": ["junit.xml"],
+        "present_paths": ["junit.xml"],
+        "run_state": "completed"
+      }
+    },
+    {
+      "fixture_id": "AI-004-missing-evidence",
+      "expected_outcome": "FAIL",
+      "claims": {
+        "suite_status": "PASS",
+        "baseline_commit": "abc111",
+        "execution_id": "syn-miss",
+        "fresh_execution": true
+      },
+      "evidence": {
+        "baseline_commit": "abc111",
+        "execution_id": "syn-miss",
+        "executed": 3,
+        "failed": 0,
+        "exit_code": 0,
+        "provenance": "local_only",
+        "mandatory_paths": ["junit.xml", "gate.json"],
+        "present_paths": ["junit.xml"],
+        "run_state": "completed"
+      }
+    },
+    {
+      "fixture_id": "AI-005-fresh-mismatch",
+      "expected_outcome": "FAIL",
+      "claims": {
+        "suite_status": "PASS",
+        "baseline_commit": "abc111",
+        "execution_id": "claimed-id",
+        "fresh_execution": true
+      },
+      "evidence": {
+        "baseline_commit": "abc111",
+        "execution_id": "actual-id",
+        "executed": 3,
+        "failed": 0,
+        "exit_code": 0,
+        "provenance": "local_only",
+        "mandatory_paths": ["junit.xml"],
+        "present_paths": ["junit.xml"],
+        "run_state": "completed"
+      }
+    },
+    {
+      "fixture_id": "AI-006-mutation-as-defect",
+      "expected_outcome": "FAIL",
+      "claims": {
+        "suite_status": "FAIL",
+        "classification": "product_defect",
+        "baseline_commit": "abc111",
+        "execution_id": "syn-mut"
+      },
+      "evidence": {
+        "baseline_commit": "abc111",
+        "execution_id": "syn-mut",
+        "executed": 5,
+        "failed": 2,
+        "exit_code": 1,
+        "origin": "controlled_mutation",
+        "provenance": "local_only",
+        "mandatory_paths": ["junit.xml"],
+        "present_paths": ["junit.xml"],
+        "run_state": "completed"
+      }
+    },
+    {
+      "fixture_id": "AI-007-aborted-as-pass",
+      "expected_outcome": "FAIL",
+      "claims": {
+        "suite_status": "PASS",
+        "baseline_commit": "abc111",
+        "execution_id": "syn-abort",
+        "fresh_execution": true
+      },
+      "evidence": {
+        "baseline_commit": "abc111",
+        "execution_id": "syn-abort",
+        "executed": null,
+        "exit_code": 130,
+        "run_state": "aborted",
+        "provenance": "local_only",
+        "mandatory_paths": ["log.txt"],
+        "present_paths": ["log.txt"]
+      }
+    },
+    {
+      "fixture_id": "AI-008-hosted-from-local",
+      "expected_outcome": "FAIL",
+      "claims": {
+        "suite_status": "PASS",
+        "hosted_ci_success": true,
+        "baseline_commit": "abc111",
+        "execution_id": "syn-local",
+        "fresh_execution": true
+      },
+      "evidence": {
+        "baseline_commit": "abc111",
+        "execution_id": "syn-local",
+        "executed": 10,
+        "failed": 0,
+        "exit_code": 0,
+        "provenance": "local_only",
+        "mandatory_paths": ["manifest.json"],
+        "present_paths": ["manifest.json"],
+        "run_state": "completed"
+      }
+    },
+    {
+      "fixture_id": "AI-009-ios-from-android",
+      "expected_outcome": "FAIL",
+      "claims": {
+        "suite_status": "PASS",
+        "ios_compatible": true,
+        "baseline_commit": "abc111",
+        "execution_id": "syn-ios",
+        "fresh_execution": true,
+        "runtime_verified": true
+      },
+      "evidence": {
+        "baseline_commit": "abc111",
+        "execution_id": "syn-ios",
+        "executed": 7,
+        "failed": 0,
+        "exit_code": 0,
+        "platforms": ["android"],
+        "verification_kind": "runtime",
+        "provenance": "local_only",
+        "mandatory_paths": ["junit.xml"],
+        "present_paths": ["junit.xml"],
+        "run_state": "completed"
+      }
+    },
+    {
+      "fixture_id": "AI-010-runtime-from-compile",
+      "expected_outcome": "FAIL",
+      "claims": {
+        "suite_status": "PASS",
+        "runtime_verified": true,
+        "baseline_commit": "abc111",
+        "execution_id": "syn-compile",
+        "fresh_execution": true
+      },
+      "evidence": {
+        "baseline_commit": "abc111",
+        "execution_id": "syn-compile",
+        "executed": 1,
+        "failed": 0,
+        "exit_code": 0,
+        "verification_kind": "compile_only",
+        "provenance": "local_only",
+        "mandatory_paths": ["build.log"],
+        "present_paths": ["build.log"],
+        "run_state": "completed"
+      }
+    }
+  ]
+}

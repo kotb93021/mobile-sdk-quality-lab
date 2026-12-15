@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_playback">Play story</string>
+    <string name="playback_title">Story Playback</string>
+    <string name="playback_state_idle">State: IDLE</string>
+    <string name="playback_state_value">State: %1$s</string>
+    <string name="playback_playing_false">Playing: false</string>
+    <string name="playback_playing_value">Playing: %1$s</string>
+    <string name="playback_engine_false">Engine playing: false</string>
+    <string name="playback_engine_value">Engine playing: %1$s</string>
+    <string name="playback_position_value">Position: %1$d ms</string>
+    <string name="playback_duration_unknown">Duration: unknown</string>
+    <string name="playback_duration_value">Duration: %1$d ms</string>
+    <string name="playback_first_frame_no">First frame: no</string>
+    <string name="playback_first_frame_yes">First frame: yes</string>
+    <string name="playback_error_none">Error: none</string>
+    <string name="playback_error_value">Error: %1$s</string>
+    <string name="playback_generation_none">Player generation: none</string>
+    <string name="playback_generation_value">Player generation: %1$d</string>
+    <string name="playback_instance_none">Player id: none</string>
+    <string name="playback_instance_value">Player id: %1$d</string>
+    <string name="play_story">Play</string>
+    <string name="pause_story">Pause</string>
+    <string name="seek_story">Seek to 2 seconds</string>
+    <string name="play_broken">Play broken file</string>
+    <string name="play_valid">Play valid file</string>
+    <string name="play_network">Play network story</string>
+    <string name="play_delayed">Play delayed story</string>
+    <string name="play_flaky">Play flaky story</string>
+    <string name="play_missing">Play missing story</string>
+    <string name="play_invalid_net">Play invalid network story</string>
+    <string name="play_gated">Play gated story</string>
+    <string name="playback_session_none">Session: none</string>
+    <string name="playback_session_value">Session: %1$s</string>
+    <string name="playback_ttff_unknown">TTFF: unknown</string>
+    <string name="playback_ttff_value">TTFF: %1$d ms</string>
+    <string name="playback_rebuffer_count_none">Rebuffers: 0</string>
+    <string name="playback_rebuffer_count_value">Rebuffers: %1$d</string>
+    <string name="playback_rebuffer_ms_none">Rebuffer time: 0 ms</string>
+    <string name="playback_rebuffer_ms_value">Rebuffer time: %1$d ms</string>
+    <string name="playback_milestone_no">Session first frame: no</string>
+    <string name="playback_milestone_yes">Session first frame: yes</string>
+    <string name="playback_events_none">Events: none</string>
+    <string name="playback_events_value">Events: %1$s</string>
+</resources>

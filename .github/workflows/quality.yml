@@ -1,0 +1,187 @@
+# Fast quality workflow for the Mobile SDK Quality Lab.
+# Hosted execution is deferred until repository remotes/publication are approved.
+# This file is reviewed structurally today; cloud runs are not claimed without evidence.
+
+name: quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-reporter:
+    name: Python framework and reporter
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Install Python test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r automation/requirements-test.txt
+
+      - name: Run Pytest without browser
+        id: pytest
+        working-directory: automation
+        run: |
+          mkdir -p ../reports/ci/${{ github.run_id }}
+          python -m pytest -m "not e2e" -q --junitxml=../reports/ci/${{ github.run_id }}/pytest-report.xml
+          test -s ../reports/ci/${{ github.run_id }}/pytest-report.xml
+
+      - name: Run reporter unittest
+        working-directory: engineering-labs/quality-evidence-reporter
+        run: python -m unittest test_reporter.py -q
+
+      - name: Upload Python evidence
+        if: always() && steps.pytest.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: python-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: reports/ci/${{ github.run_id }}/
+          if-no-files-found: error
+          retention-days: 14
+
+  api-database:
+    name: API and database unittest
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Database unittest
+        working-directory: api-quality-lab
+        run: python -m unittest test_database.py -q
+
+      - name: Media fixture unittest
+        working-directory: api-quality-lab
+        run: python -m unittest test_media_fixture.py -q
+
+  chromium:
+    name: Chromium browser verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Install Python and Playwright Chromium
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r automation/requirements-test.txt
+          mkdir -p .playwright-browsers
+          echo "PLAYWRIGHT_BROWSERS_PATH=$GITHUB_WORKSPACE/.playwright-browsers" >> "$GITHUB_ENV"
+          python -m playwright install --with-deps chromium
+
+      - name: Run Chromium e2e
+        working-directory: automation
+        run: |
+          mkdir -p ../reports/ci/${{ github.run_id }}
+          python -m pytest tests/e2e -q --junitxml=../reports/ci/${{ github.run_id }}/pytest-e2e.xml
+          test -s ../reports/ci/${{ github.run_id }}/pytest-e2e.xml
+
+      - name: Upload browser JUnit
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: chromium-junit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: reports/ci/${{ github.run_id }}/pytest-e2e.xml
+          if-no-files-found: error
+          retention-days: 14
+
+  kotlin-jvm:
+    name: Kotlin JVM tests and SDK assemble
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: JVM unit tests
+        run: ./gradlew --no-daemon test
+
+      - name: Assemble SDK debug AAR
+        run: ./gradlew --no-daemon :sdk:assembleDebug
+
+      # Android instrumentation / emulator jobs are intentionally absent here.
+      # They remain local/deferred NOT_VERIFIED until a hosted device matrix exists.
+
+  quality-gate:
+    name: Aggregate CI quality gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: [python-reporter, api-database, chromium, kotlin-jvm]
+    if: always()
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Fail when a mandatory predecessor did not succeed
+        env:
+          PY: ${{ needs.python-reporter.result }}
+          API: ${{ needs.api-database.result }}
+          WEB: ${{ needs.chromium.result }}
+          JVM: ${{ needs.kotlin-jvm.result }}
+        run: |
+          python - <<'PY'
+          import os, sys
+          required = {
+              "python-reporter": os.environ["PY"],
+              "api-database": os.environ["API"],
+              "chromium": os.environ["WEB"],
+              "kotlin-jvm": os.environ["JVM"],
+          }
+          bad = [name for name, result in required.items() if result != "success"]
+          if bad:
+              print("Mandatory jobs not successful:", ", ".join(f"{n}={required[n]}" for n in bad))
+              sys.exit(1)
+          print("All mandatory predecessor jobs succeeded.")
+          PY

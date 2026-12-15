@@ -1,0 +1,23 @@
+# Synthetic fixture. This is not a Postman CLI run.
+kind: postman-cli-collection-run-summary
+schemaVersion: 1
+runId: synthetic-run
+state: completed
+meta:
+  started: '2000-01-01T00:00:00.000Z'
+  completed: '2000-01-01T00:00:01.000Z'
+  durationMs: 1000
+stats:
+  iterations:
+    executed: 1
+    errors: 0
+  executedRequests:
+    executed: 3
+    errors: 0
+  tests:
+    executed: 5
+    failed: 1
+environment:
+  system:
+    hardware:
+      totalMemory: 1

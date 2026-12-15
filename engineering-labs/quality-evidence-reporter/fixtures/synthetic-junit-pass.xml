@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic fixture. This is not a run of the SDK suite. -->
+<testsuite name="synthetic.PassingSuite" tests="2" skipped="0" failures="0" errors="0" timestamp="2000-01-01T00:00:00Z" hostname="synthetic-host" time="0.01">
+  <testcase name="alpha" classname="synthetic.PassingSuite" time="0.0"/>
+  <testcase name="beta" classname="synthetic.PassingSuite" time="0.0"/>
+</testsuite>
