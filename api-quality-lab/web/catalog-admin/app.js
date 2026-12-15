@@ -113,7 +113,11 @@
     emptyEl.hidden = true;
   }
 
+  // Ignore stale responses when a newer loadCatalog started (role change / reload).
+  let catalogLoadGeneration = 0;
+
   async function loadCatalog() {
+    const generation = ++catalogLoadGeneration;
     showValidation("");
     showStatus("");
     setState("Loading");
@@ -121,6 +125,9 @@
     emptyEl.hidden = true;
     try {
       const result = await api("GET", "/v1/stories");
+      if (generation !== catalogLoadGeneration) {
+        return result;
+      }
       if (result.status === 401 || result.status === 403) {
         mapFailureToState(result.status, result.data?.error?.message || "Unauthorized.");
         return result;
@@ -136,6 +143,9 @@
       renderStories(stories);
       return result;
     } catch (error) {
+      if (generation !== catalogLoadGeneration) {
+        return { status: 0, data: null, ok: false };
+      }
       mapFailureToState(0, error?.message || "Network failure.");
       return { status: 0, data: null, ok: false };
     }
