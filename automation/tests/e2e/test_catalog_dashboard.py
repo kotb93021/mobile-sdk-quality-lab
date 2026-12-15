@@ -232,3 +232,40 @@ def test_web015_loading_and_delayed_response(catalog_dashboard) -> None:
     dash.expect_state("Content")
     assert released["done"] is True
     page.unroute("**/v1/stories", delayed)
+
+
+@pytest.mark.e2e
+def test_web016_stale_catalog_response_ignored(catalog_dashboard) -> None:
+    """Delayed older GET must not overwrite a newer catalog state (generation guard)."""
+    page = catalog_dashboard["page"]
+    dash: CatalogPage = catalog_dashboard["dashboard"]
+    held: list = []
+
+    def hold_then_newer(route):
+        if route.request.method != "GET":
+            route.fallback()
+            return
+        if not held:
+            held.append(route)
+            return
+        route.fulfill(
+            status=401,
+            content_type="application/json",
+            body='{"error":{"code":"unauthorized","message":"Unauthorized."}}',
+        )
+
+    page.route("**/v1/stories", hold_then_newer)
+    dash.reload()
+    expect(dash.catalog_state()).to_have_text("Catalog state: Loading", timeout=2000)
+    dash.set_role("none")
+    dash.expect_state("Error")
+    assert len(held) == 1
+    held[0].fulfill(
+        status=200,
+        content_type="application/json",
+        body='{"stories":[{"id":"stale-late","expiresAtMillis":1}]}',
+    )
+    page.wait_for_timeout(400)
+    dash.expect_state("Error")
+    expect(page.get_by_test_id("story-row-stale-late")).to_have_count(0)
+    page.unroute("**/v1/stories", hold_then_newer)

@@ -1,6 +1,6 @@
 # CI/CD quality pipeline architecture
 
-Date: 15 December 2026
+Date: 16 December 2026 (hosted scopes verified on public tip `0f44f89…`)
 
 ## Layers
 
@@ -10,8 +10,12 @@ flowchart TB
   suites --> evidence[reports/ci/EXEC_ID]
   evidence --> manifest[execution-manifest.json]
   manifest --> gate[ci/quality_gate.py]
-  gha[.github/workflows/quality.yml] -.->|hosted deferred| suites
+  gha[.github/workflows/quality.yml] -->|hosted JVM Python API Chromium| suites
 ```
+
+Hosted success evidence:
+[run 49662620543](https://github.com/kotb93021/mobile-sdk-quality-lab/actions/runs/49662620543).
+Device / Flutter / claim-evaluator remain outside that workflow.
 
 ## Workflows
 
@@ -40,9 +44,9 @@ flowchart TB
 
 | Scope | CI GO effect |
 | --- | --- |
-| ci_verification | Evaluated by local/hosted gate |
+| ci_verification | Evaluated by local/hosted gate (hosted `quality` verified for listed jobs) |
 | android_release | Always NOT_VERIFIED here |
-| public_publishing | Always NOT_VERIFIED here |
+| public_publishing | Portfolio public tree published; production release decision still NOT_VERIFIED / unapproved |
 
 ## Evidence integrity
 

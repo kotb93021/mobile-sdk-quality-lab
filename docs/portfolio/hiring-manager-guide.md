@@ -44,8 +44,13 @@ HTTP 201 without SQL persistence (**controlled mutation**):
 ## 7. Strongest CI evidence
 
 Local pipeline exit propagation + gate NO-GO under timeout mutation:  
-[ci-failure-propagation.md](../case-studies/ci-failure-propagation.md) · `ci/run_local_pipeline.py` · `ci/quality_gate.py`  
-Hosted Actions: prepared, **not executed** (RISK-024).
+[ci-failure-propagation.md](../case-studies/ci-failure-propagation.md) · `ci/run_local_pipeline.py` · `ci/quality_gate.py`
+
+Hosted GitHub Actions `quality` workflow **verified success** on public tip  
+`0f44f89…`: [run 49662620543](https://github.com/kotb93021/mobile-sdk-quality-lab/actions/runs/49662620543)  
+(Python/reporter, API/DB, Chromium e2e 16/0, Kotlin JVM+assemble, aggregate gate).  
+Earlier failed hosted runs are preserved. Hosted CI does **not** cover Android
+device, Flutter device, or claim-evaluator suites.
 
 ## 8. Direct links
 
@@ -65,8 +70,10 @@ gradlew.bat --no-daemon test
 
 ## 10. Important limitations
 
-One Android emulator ABI/API; no iOS; ADR-006 open; publication and Android
-release unapproved; hosted CI NOT_VERIFIED; synthetic loopback tokens only.
+One Android emulator ABI/API (local); no iOS; ADR-006 open; Android production
+release unapproved; hosted `quality` verified for JVM/Python/API/Chromium scopes
+only; synthetic loopback tokens only; Postman CLI absent from publication
+candidate tooling path.
 
 ---
 

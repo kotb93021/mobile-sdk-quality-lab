@@ -1,22 +1,47 @@
 # Publication readiness summary
 
+## Post-publication status (16 December 2026)
+
+Public repository: https://github.com/kotb93021/mobile-sdk-quality-lab  
+Verified successful hosted `quality` run:
+[49662620543](https://github.com/kotb93021/mobile-sdk-quality-lab/actions/runs/49662620543)
+on tip `0f44f89b08f47fc05d9f3b1c5976293c81898da7`.
+
+Hosted coverage: JVM tests + `:sdk:assembleDebug`, Python framework (non-e2e) +
+reporter unittest, API/database/media unittests, Chromium Playwright e2e,
+aggregate gate. **Not** hosted: Android instrumentation/UI Automator, Flutter
+device integration, AI claim-evaluator suite.
+
+Retained restrictions:
+
+- ADR-006 remains **open**
+- Android production release remains **unapproved**
+- Postman CLI was **absent** from the publication candidate `api-quality-lab/.tools`
+  path; historical Postman request/assertion counts stay historical only
+
+The sections below are the **pre-publication** readiness record and remain
+historical.
+
+---
+
 Date: 15 December 2026  
 Original accepted HEAD: `bc16f47f441b134b7c0e75b25b9b487e4a25542a`  
 Candidate: `c:\Users\omar\Desktop\mobile-sdk-quality-lab-public-candidate`  
 Strategy: **Option B** clean snapshot (no `.git` from original)
 
-## Recommendation
+## Recommendation (historical)
 
 **GO FOR HUMAN APPROVAL** — reviewed Option B candidate is ready for a *separate*
 explicit publication decision. This status **does not authorize** create-remote,
-push, or hosted CI claims.
+push, or hosted CI claims. *(Superseded by the observed public push and hosted
+run linked above.)*
 
 ## Blockers cleared by Option B (vs publishing original history)
 
 - RISK-012 personal author email in historical commits
 - Reachable `ci/__pycache__` blobs from `c3420c5`
 
-## Remaining human decisions (required)
+## Remaining human decisions (required) — historical checklist
 
 1. Approve Option B snapshot publication (vs Option A history).
 2. Supply approved professional display name + GitHub noreply email for the
@@ -40,7 +65,7 @@ push, or hosted CI claims.
   require candidate-local venv/SDK setup); original acceptance evidence remains
   authoritative for product behavior
 
-## Proposed next task (GitHub publication)
+## Proposed next task (GitHub publication) — completed historically
 
 1. Human completes decisions above.
 2. `git init` in candidate (or copy into empty approved remote clone).

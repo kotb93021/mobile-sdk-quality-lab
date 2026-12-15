@@ -1,7 +1,8 @@
 # Five-component portfolio map
 
-Date: 15 December 2026  
-Publication review: **not claimed**
+Date: 16 December 2026  
+Public repository: https://github.com/kotb93021/mobile-sdk-quality-lab  
+Hosted `quality` workflow verified: [49662620543](https://github.com/kotb93021/mobile-sdk-quality-lab/actions/runs/49662620543)
 
 ## How the components work together
 
@@ -29,5 +30,6 @@ flowchart TB
 ## Ownership boundaries
 
 - Ciloria / Nadara: out of scope
-- Hosted GitHub Actions: prepared, not verified on this clone
-- Android release / publication: unapproved
+- Hosted GitHub Actions `quality`: verified success for JVM, Python (non-device), API/DB, Chromium, aggregate gate — not device/Flutter/claim-evaluator
+- Android production release: unapproved
+- ADR-006: open

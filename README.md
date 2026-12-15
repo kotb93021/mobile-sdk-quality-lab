@@ -104,26 +104,44 @@ Inventory: [docs/portfolio/final-engineering-inventory.md](docs/portfolio/final-
 
 ## 5. Verified results
 
+**Do not sum overlapping suites.** Distinguishes hosted `quality` workflow evidence
+from local-only device/Flutter/claim-evaluator evidence.
+
+### Hosted GitHub Actions (`quality` on tip `0f44f89…`)
+
+Verified run: [49662620543](https://github.com/kotb93021/mobile-sdk-quality-lab/actions/runs/49662620543)  
+(all mandatory jobs success; aggregate gate success). Earlier failed/cancelled runs
+remain historical: 49629571147, 49630188066, 49630247087, 49631025640.
+
+| Hosted job | What it covered |
+| --- | --- |
+| Python framework and reporter | Pytest without e2e + reporter unittest |
+| API and database unittest | `test_database.py`, `test_media_fixture.py` |
+| Chromium browser verification | Playwright e2e (**16** passed, 0 failed in that run) |
+| Kotlin JVM tests and SDK assemble | `./gradlew test` + `:sdk:assembleDebug` |
+| Aggregate CI quality gate | Mandatory predecessors must be `success` |
+
+Hosted CI does **not** run Android instrumentation, UI Automator, Flutter device
+integration, or the AI claim-evaluator suite. Those remain local-only (or deferred).
+
+### Local / historical evidence (final engineering acceptance and candidate regression)
+
 From [final engineering acceptance](docs/verification/final-engineering-acceptance.md)
-(local Windows + one emulator). **Do not sum overlapping suites.**
+and publication-candidate verification. Local Windows + one emulator where noted.
 
-| Evidence | Count | Notes |
+| Evidence | Count | Scope |
 | --- | --- | --- |
-| JVM tests (`gradlew test --rerun-tasks`) | 134 | sdk + sdk-media + app unit |
-| Pytest framework | 116 | Includes e2e + CI gate unit tests in discovery |
-| Database unittest | 13 | Separate from Pytest |
-| Media fixture unittest | 9 | Separate |
-| Reporter unittest | 27 | Separate |
-| Claim evaluator | 11 | Also a mandatory local CI suite |
-| Android instrumented (after harness fixes) | 22 | **Includes** the 6 mobile journey tests when full connected suite runs |
-| Mobile journeys alone | 6 | Via `app/run_mobile.py` filter |
-| Flutter unit/mock | 4 | |
-| Flutter device integration | 7 | FLT-001..006 + large Long |
-| Postman | 27 **requests**, 105 **assertions** | Separate metrics |
+| JVM tests (`gradlew test --rerun-tasks`) | 134 | Local + also exercised on hosted Kotlin job |
+| Pytest framework | 116 | Local full discovery (includes e2e + gate unit) |
+| Database / media / reporter | 13 / 9 / 27 | Local; DB/media/reporter also on hosted |
+| Claim evaluator | 11 | **Local CI / local unittest only** (not a hosted job) |
+| Android instrumented (after harness fixes) | 22 | **Local device only** (includes 6 journeys in full suite) |
+| Mobile journeys alone | 6 | **Local device only** |
+| Flutter unit/mock | 4 | **Local** |
+| Flutter device integration | 7 | **Local device only** |
+| Postman | 27 requests / 105 assertions | **Historical local**; candidate publication tree lacked `api-quality-lab/.tools` Postman CLI |
 
-First instrumented attempt in that acceptance pass failed (HOME harness / pause timing); failures were retained, then corrected and re-verified.
-
-Hosted GitHub Actions: **not verified**.
+First instrumented attempt in acceptance failed (HOME harness / pause timing); failures retained, then corrected.
 
 ## 6. Engineering case studies
 
@@ -140,6 +158,7 @@ Prioritized:
 - [Empty vs Error UI](docs/case-studies/empty-instead-of-error-ui.md) — **controlled mutation**
 - Unsafe story id rendering → `textContent` (Day 024)
 - [CI failure propagation](docs/case-studies/ci-failure-propagation.md) — **controlled mutation**
+- [WEB-009 hosted catalog race](docs/case-studies/web009-hosted-catalog-race.md) — harness + dashboard generation guard
 
 ## 7. Quick start
 
@@ -196,12 +215,13 @@ the verification records document.
 
 ## 9. Limitations and readiness
 
-- Android device evidence: one emulator (API 37, x86_64). Matrix incomplete (RISK-007).
+- Android device evidence: one emulator (API 37, x86_64). Matrix incomplete (RISK-007). Device suites are **not** hosted.
 - No iOS verification.
 - ADR-006 open: one logical `Call.execute` is not always one physical HTTP request (OkHttp 503 + `Retry-After: 0` characterization).
-- Hosted GitHub Actions status is recorded only from actual workflow runs after publication (do not infer from a push alone).
+- Hosted `quality` workflow is **verified** for the scopes listed above (RISK-024 mitigated for that workflow only). Do not treat it as Android release readiness.
 - Android production release remains **unapproved**.
-- Claim evaluator is not a general NL hallucination detector.
+- Publication candidate Postman CLI was not available under `api-quality-lab/.tools` (tooling limitation; historical Postman counts stay historical).
+- Claim evaluator is not a general NL hallucination detector and is not executed as a separate hosted Actions job.
 
 ### REQ-006.1 and REQ-006.2
 

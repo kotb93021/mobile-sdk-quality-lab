@@ -61,7 +61,11 @@ Set-Location automation
 
 ## 10. Limitations
 
-Chromium only; training tokens; no production traffic; publication gate unpassed.
+Chromium only; training tokens; no production traffic. Historical Day 024 note:
+publication was then unpassed. Post-publication (16 December 2026): public
+`quality` Chromium job verified on tip `0f44f89…` (run 49662620543); WEB-009
+race and WEB-016 stale-load guard documented separately. Android release remains
+unapproved; ADR-006 open.
 
 ## 11. AI-assisted disclosure
 

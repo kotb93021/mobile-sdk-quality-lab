@@ -45,6 +45,6 @@ claim LLM accuracy.
 
 ## Open gates
 
-- Hosted GitHub Actions (RISK-024)
-- Android release / publication
+- Hosted GitHub Actions device/Flutter/claim-evaluator scopes (RISK-024 mitigated only for `quality.yml` JVM/Python/API/Chromium/gate)
+- Android production release (unapproved)
 - ADR-006

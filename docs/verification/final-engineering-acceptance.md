@@ -124,3 +124,19 @@ Publication-ready: **no**. Hosted CI verified: **no**. Android production releas
 - Device evidence limited to one API 37 x86_64 emulator
 
 Human approval for remotes, publication, or Android release was **not** granted in this workflow.
+
+## Appendix — post-publication closeout (16 December 2026)
+
+The acceptance body above remains the **local** acceptance record. Separately, after
+explicit publication approval, the Option B public repository
+`kotb93021/mobile-sdk-quality-lab` was pushed and hosted `quality` succeeded on tip
+`0f44f89b08f47fc05d9f3b1c5976293c81898da7`
+([run 49662620543](https://github.com/kotb93021/mobile-sdk-quality-lab/actions/runs/49662620543)).
+
+| Scope | Status after publication |
+| --- | --- |
+| Hosted JVM / Python / API-DB / Chromium / aggregate | Verified success (failed earlier runs retained) |
+| Android device / Flutter device / claim-evaluator | Still local-only relative to hosted Actions |
+| ADR-006 | Open |
+| Android production release | Unapproved |
+| Postman CLI in publication candidate `.tools` | Absent (tooling limitation; historical counts retained) |

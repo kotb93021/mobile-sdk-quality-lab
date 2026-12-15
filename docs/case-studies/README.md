@@ -1,6 +1,6 @@
 # Case-study index
 
-Date: 15 December 2026  
+Date: 16 December 2026  
 Rule: controlled mutations are never claimed as original product defects.
 
 | Study | Status | Requirement / theme | Sources / tests | Verification |
@@ -20,5 +20,6 @@ Rule: controlled mutations are never claimed as original product defects.
 | Native SDK Flutter interoperability (narrative) | **complete** | REQ-012 | [native-sdk-flutter-interoperability.md](native-sdk-flutter-interoperability.md) | Day 021 |
 | Playback quality engineering | **complete** | REQ-009/010 | [playback-quality-engineering.md](playback-quality-engineering.md) | media suite |
 | Android test reliability | **complete** | REQ-011 | [android-test-reliability.md](android-test-reliability.md) | device notes |
+| WEB-009 hosted catalog race | **complete** | REQ-015 / RISK-016 theme (web) | [web009-hosted-catalog-race.md](web009-hosted-catalog-race.md); WEB-009; WEB-016 | Hosted run 49662620543; generation guard |
 
-Incomplete placeholders: none required for the listed Day 026 inventory. Studies without a dedicated markdown file remain documented via verification + investigation records linked above.
+Incomplete placeholders: none required for the listed inventory. Studies without a dedicated markdown file remain documented via verification + investigation records linked above.

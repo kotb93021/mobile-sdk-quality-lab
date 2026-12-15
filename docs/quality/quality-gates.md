@@ -119,3 +119,13 @@ A local `ci_verification` gate can recommend GO for mandatory Python suites. Tha
 ## Day 026 AI-native note
 
 The synthetic claim evaluator may flag unsupported verification claims. It does not authorize any release scope. Stage B playbook work is uncommitted and not independently accepted.
+
+## Post-publication hosted note (16 December 2026)
+
+Public `quality` workflow success was observed on tip `0f44f89…`
+([run 49662620543](https://github.com/kotb93021/mobile-sdk-quality-lab/actions/runs/49662620543)).
+That mitigates RISK-024 for hosted JVM/Python/API/Chromium/aggregate scopes only.
+Android release and public-publishing *product* gates remain not passed for
+production release decisions. ADR-006 remains open. Claim-evaluator remains a
+local mandatory suite, not a separate hosted Actions job.
+
