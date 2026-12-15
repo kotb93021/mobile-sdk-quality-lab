@@ -105,7 +105,14 @@ def test_web008_reader_restrictions_unchanged_sql(catalog_dashboard) -> None:
 @pytest.mark.e2e
 def test_web009_unauthorized_requests(catalog_dashboard) -> None:
     dash: CatalogPage = catalog_dashboard["dashboard"]
-    dash.set_role("none")
+    page = catalog_dashboard["page"]
+    # Wait for the role-change GET to settle so a late default-role response cannot
+    # overwrite Error on slower hosted runners (Linux CI race).
+    with page.expect_response(
+        lambda response: "/v1/stories" in response.url and response.request.method == "GET"
+    ) as pending:
+        dash.set_role("none")
+    assert pending.value.status == 401
     dash.expect_state("Error")
     expect(dash.status_message()).to_be_visible()
     expect(dash.page.get_by_test_id("recover-button")).to_be_visible()
